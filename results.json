@@ -1,0 +1,140 @@
+{
+  "seed": 20261215,
+  "rows": 84,
+  "gold": 72,
+  "method": "literal span labels, three prefixes, seeded shuffle, nearest rank",
+  "python": "3.14.2",
+  "system": "Darwin",
+  "architecture": "arm64",
+  "logical_cpus": 10,
+  "engine": {
+    "IIN": {
+      "tp": 9,
+      "fp": 3,
+      "fn": 3,
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1": 0.75
+    },
+    "BIN": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.666667,
+      "f1": 0.8
+    },
+    "CARD": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "IBAN": {
+      "tp": 6,
+      "fp": 3,
+      "fn": 6,
+      "precision": 0.666667,
+      "recall": 0.5,
+      "f1": 0.571429
+    },
+    "EMAIL": {
+      "tp": 12,
+      "fp": 3,
+      "fn": 3,
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1": 0.8
+    },
+    "PHONE": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.857143
+    },
+    "micro": {
+      "tp": 54,
+      "fp": 9,
+      "fn": 18,
+      "precision": 0.857143,
+      "recall": 0.75,
+      "f1": 0.8
+    }
+  },
+  "regex": {
+    "IIN": {
+      "tp": 9,
+      "fp": 12,
+      "fn": 3,
+      "precision": 0.428571,
+      "recall": 0.75,
+      "f1": 0.545455
+    },
+    "BIN": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.666667,
+      "f1": 0.8
+    },
+    "CARD": {
+      "tp": 12,
+      "fp": 9,
+      "fn": 0,
+      "precision": 0.571429,
+      "recall": 1.0,
+      "f1": 0.727273
+    },
+    "IBAN": {
+      "tp": 6,
+      "fp": 3,
+      "fn": 6,
+      "precision": 0.666667,
+      "recall": 0.5,
+      "f1": 0.571429
+    },
+    "EMAIL": {
+      "tp": 12,
+      "fp": 3,
+      "fn": 3,
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1": 0.8
+    },
+    "PHONE": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.857143
+    },
+    "micro": {
+      "tp": 54,
+      "fp": 27,
+      "fn": 18,
+      "precision": 0.666667,
+      "recall": 0.75,
+      "f1": 0.705882
+    }
+  },
+  "benign": {
+    "blocked": 2,
+    "total": 12,
+    "rate": 0.16666666666666666
+  },
+  "latency": {
+    "warmup": 200,
+    "iterations": 3000,
+    "core_microseconds": {
+      "p50": 6.083,
+      "p95": 8.75,
+      "p99": 14.25
+    }
+  }
+}
