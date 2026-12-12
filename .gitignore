@@ -8,3 +8,72 @@ env/
 # Кэш Python
 __pycache__/
 *.pyc
+
+# Local configuration and credentials
+.env*
+*.env
+*.env.*
+!.env.example
+.envrc
+.secrets/
+secrets/
+credentials/
+credentials*.json
+*service-account*.json
+secrets.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+.aws/
+.netrc
+
+# Python environments and caches
+.venv*/
+venv*/
+ENV/
+.virtualenv/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage*
+htmlcov/
+
+# Local storage and audit artifacts
+*.db
+*.sqlite
+*.sqlite3
+*-wal
+*-shm
+*-journal
+*.log
+*.log.*
+logs/
+audit_logs/
+*audit*.json*
+*.bak
+*.bak.*
+*.backup
+*.old
+*~
+backups/
+*.sql
+*.dump
+
+# Internal security reports
+TECHNICAL_AUDIT*.md
+*SECURITY_AUDIT*.md
+*security_audit*.md
+PHASE_*_REPORT*.md
+security-reports/
+
+# Private admissions review and original working scripts
+ADMISSIONS_READINESS_REPORT*.md
+
+# Private application notes and release review
+ADMISSIONS_CLAIMS*.md
+RELEASE_CHECKLIST*.md

@@ -3,21 +3,38 @@ import io
 import telebot
 import docx
 from pypdf import PdfReader
-from dotenv import load_dotenv
+from security_config import required_secret
 
 # Импорт ядра безопасности из соседнего файла
 from ai_guardrail import AIGuardrail
 
-# Загрузка переменных окружения из файла .env
-load_dotenv()
-TG_TOKEN = os.getenv("TG_TOKEN")
-
-if not TG_TOKEN:
-    raise ValueError("Ошибка: TG_TOKEN не найден в переменных окружения.")
+# Read only the bot process configuration.
+token_name = next((name for name in ("TG_TOKEN", "TELEGRAM_BOT_TOKEN", "BOT_TOKEN")
+                   if os.getenv(name)), "TG_TOKEN")
+TG_TOKEN = required_secret(token_name)
 
 # Инициализация
 bot = telebot.TeleBot(TG_TOKEN)
 guard = AIGuardrail()
+
+USER_LANG = {}  # chat_id -> 'en' | 'kz'
+
+MESSAGES = {
+    "en": {
+        "welcome": "🛡 ExoAI Security Gateway (EN/KZ)\nSend any corporate text. Commands: /lang_en | /lang_kz",
+        "empty": "⚠️ [ERROR 400]: Empty prompt payload. Please enter valid text.",
+        "injection": "🚫 [SECURITY ALERT — HTTP 403]: Prompt Injection blocked at gateway edge!",
+        "invalid_iin": "⚠️ [BOUNDARY WARNING]: 12-digit number(s) {nums} failed Modulus-11 / Calendar validation and were skipped as non-IIN noise.",
+        "audit_ok": "✅ Security Audit: {count} PII entities masked (Modulus-11 & Luhn).\n🔒 Sanitized prompt for LLM:\n{sanitized}\n\n💬 Restored LLM Response:\n{restored}"
+    },
+    "kz": {
+        "welcome": "🛡 ExoAI Қауіпсіздік Шлюзі (EN/ҚАЗ)\nКез келген корпоративтік мәтінді жіберіңіз. Тілді ауыстыру: /lang_en | /lang_kz",
+        "empty": "⚠️ [ҚАТЕ 400]: Бос сұраныс. Мәтінді енгізіңіз.",
+        "injection": "🚫 [ҚАУІПСІЗДІК ЕСКЕРТУІ — HTTP 403]: Prompt Injection шабуылы шлюзде бұғатталды!",
+        "invalid_iin": "⚠️ [ШЕКАРАЛЫҚ ЕСКЕРТУ]: 12 таңбалы сан(дар) {nums} Модуль-11 / Күнтізбе тексерісінен өтпеді (ЖСН емес).",
+        "audit_ok": "✅ Қауіпсіздік аудиті: {count} құпия дерек жасырылды (Модуль-11).\n🔒 ЖИ үшін тазартылған сұраныс:\n{sanitized}\n\n💬 Қалпына келтірілген жауап:\n{restored}"
+    }
+}
 
 @bot.message_handler(content_types=['document'])
 def handle_document(message):
